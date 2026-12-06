@@ -14,12 +14,15 @@ concurrency:
   group: check-upstream
   cancel-in-progress: false
 
+env:
+  FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: 'true'
+
 jobs:
   check:
     runs-on: ubuntu-latest
     steps:
       - name: Check out Linux branch
-        uses: actions/checkout@v4
+        uses: actions/checkout@v5
         with:
           ref: linux-support
           fetch-depth: 0

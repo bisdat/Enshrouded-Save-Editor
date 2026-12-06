@@ -15,15 +15,18 @@ on:
 permissions:
   contents: write
 
+env:
+  FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: 'true'
+
 jobs:
   build:
     runs-on: windows-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
 
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v5
         with:
-          node-version: '20'
+          node-version: '24'
           cache: npm
 
       - uses: dtolnay/rust-toolchain@stable
@@ -49,7 +52,7 @@ jobs:
           # ele embute os recursos da interface, entao um exe pequeno significa build sem assets
           if ($tamanho -lt 5000000) { throw "executavel pequeno demais ($tamanho bytes); recursos nao foram embutidos" }
 
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v6
         with:
           name: enshrouded-save-editor
           path: src-tauri/target/release/enshrouded-save-editor.exe
